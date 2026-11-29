@@ -23,7 +23,14 @@ const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() 
 const canvas = document.getElementById('game');
 const audio = createAudio();
 const game = createGame({ seed, audio });
-const renderer = createRenderer(canvas);
+let renderer = null;
+try {
+  renderer = createRenderer(canvas);
+} catch (error) {
+  canvas.classList.add('is-hidden');
+  document.getElementById('unsupported').classList.remove('is-hidden');
+  console.error(error);
+}
 const input = createInput(canvas);
 
 function readBest() {
@@ -69,7 +76,7 @@ input.onLockChange((locked) => {
   }
 });
 
-if (shotName) {
+if (renderer && shotName) {
   stageShot(shotName, game, seed);
   hud.update({ best });
   let painted = 0;
@@ -80,7 +87,7 @@ if (shotName) {
     else window.__shotReady = true;
   }
   requestAnimationFrame(paint);
-} else {
+} else if (renderer) {
   let last = performance.now();
   let accumulator = 0;
   let endingHandled = false;

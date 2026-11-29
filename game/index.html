@@ -9,9 +9,20 @@
 </head>
 <body>
 <canvas id="game" aria-label="Emberreach: a first-person voxel reach. Mine cinder, set hearthstones, and chain warm blocks up to three signal spires before the rising Gloam reaches you."></canvas>
+<section id="unsupported" class="unsupported is-hidden" role="alert">
+  <div class="unsupported-card">
+    <p class="kicker">WebGL2 required</p>
+    <h2>Emberreach cannot start</h2>
+    <p>Enable hardware acceleration or open this game in a current Chrome, Edge, or Firefox browser.</p>
+  </div>
+</section>
 
 <div id="ui">
   <div id="hud" class="hud is-hidden" aria-live="off">
+    <div id="objective" class="objective" aria-live="polite">
+      <span class="objective-step">Objective</span>
+      <span id="objectiveText" class="objective-text">Find the three signals</span>
+    </div>
     <div class="panel panel-left">
       <div class="stat">
         <span class="label">Signals</span>

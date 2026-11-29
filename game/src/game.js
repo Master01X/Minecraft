@@ -60,6 +60,7 @@ export function createGame({ seed = 1, audio = null } = {}) {
     placed: 0,
     toast: '',
     toastLeft: 0,
+    objective: 'Mine glowing cinder for a hearthstone',
     ending: '',
     crumbled: 0,
   };
@@ -97,6 +98,7 @@ export function createGame({ seed = 1, audio = null } = {}) {
     run.placed = 0;
     run.toast = '';
     run.toastLeft = 0;
+    run.objective = 'Mine glowing cinder for a hearthstone';
     run.ending = '';
     run.crumbled = 0;
     digCooldown = 0;
@@ -150,12 +152,16 @@ export function createGame({ seed = 1, audio = null } = {}) {
       particles.burst(signal.x + 0.5, signal.top + 0.8, signal.z + 0.5, [1, 0.85, 0.45], 34, 5, 3.4, 1.6);
       particles.burst(signal.x + 0.5, signal.y + 0.5, signal.z + 0.5, [1, 0.5, 0.16], 26, 4, 2.4, 1.4);
       if (run.lit >= SIGNALS) {
+        run.objective = 'The reach is lit';
         setToast('Every signal burns. The reach is lit.');
         run.mode = MODE_WON;
         run.ending = 'The reach is lit';
         // The win fanfare already climbs through the signal's arpeggio; do not stack both.
         if (audio) audio.win();
       } else {
+        run.objective = run.lit === 1
+          ? 'Climb to the north-east spire and light signal 2'
+          : 'Cross to the south-west islet and light signal 3';
         if (audio) audio.signal();
         setToast(`Signal ${run.lit} of ${SIGNALS} lit — the Gloam falls back`);
       }
@@ -182,6 +188,7 @@ export function createGame({ seed = 1, audio = null } = {}) {
     run.placed += 1;
     if (id === HEARTH) {
       run.hearths -= 1;
+      if (run.lit < SIGNALS) run.objective = 'Touch the hearthstone to the signal iron';
       if (audio) audio.hearth();
     } else if (audio) {
       audio.place();
@@ -206,6 +213,7 @@ export function createGame({ seed = 1, audio = null } = {}) {
     }
     if (id === CINDER) {
       run.hearths += 1;
+      run.objective = 'Place a hearthstone beside the near signal';
       setToast(`Cinder split — hearthstone ${run.hearths}`);
     } else if (id === HEARTH && warmth.isPlaced(x, y, z)) {
       run.hearths += 1;
@@ -336,7 +344,8 @@ export function createGame({ seed = 1, audio = null } = {}) {
     run.mode = MODE_PLAY;
     run.time = 0;
     run.tide = TIDE.start;
-    setToast('Three signals: near court, north-east spire, south-west islet. Climb before the Gloam rises.');
+    run.objective = 'Mine glowing cinder for a hearthstone';
+    setToast('1. Mine glowing cinder  ·  2. Place hearthstones  ·  3. Light three signals');
   }
 
   /** A new reach and a new run. */

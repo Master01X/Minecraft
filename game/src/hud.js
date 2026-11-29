@@ -24,6 +24,7 @@ export function createHud(game, handlers) {
   const toast = document.getElementById('toast');
   const warnTint = document.getElementById('warnTint');
   const titleBest = document.getElementById('titleBest');
+  const objectiveText = document.getElementById('objectiveText');
   const screens = {
     title: document.getElementById('screen-title'),
     pause: document.getElementById('screen-pause'),
@@ -107,6 +108,7 @@ export function createHud(game, handlers) {
     write(clockText, 'clock', formatClock(run.time));
     write(bestText, 'best', best > 0 ? formatClock(best) : '—');
     write(titleBest, 'titleBest', best > 0 ? `Best climb ${formatClock(best)}` : 'No climb recorded yet');
+    write(objectiveText, 'objective', run.objective);
 
     slots.forEach((slot, index) => {
       const id = HOTBAR[index];
