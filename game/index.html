@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberreach — a voxel ascent</title>
+<meta name="description" content="Emberreach: climb a floating voxel reach and light three signal spires before the Gloam takes you. Nothing you build holds without fire.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Emberreach: a first-person voxel reach. Mine cinder, set hearthstones, and chain warm blocks up to three signal spires before the rising Gloam reaches you."></canvas>
+
+<div id="ui">
+  <div id="hud" class="hud is-hidden" aria-live="off">
+    <div class="panel panel-left">
+      <div class="stat">
+        <span class="label">Signals</span>
+        <span id="pips" class="pips"><i></i><i></i><i></i></span>
+      </div>
+      <div class="stat">
+        <span class="label">Gloam</span>
+        <span id="tide" class="value tide"><span id="tideValue">7.0</span> m <em>rising</em></span>
+      </div>
+      <div class="stat">
+        <span class="label">Hearths</span>
+        <span id="hearths" class="value">5</span>
+      </div>
+    </div>
+
+    <div class="panel panel-right">
+      <div class="stat">
+        <span class="label">Climb</span>
+        <span id="clock" class="value">0:00</span>
+      </div>
+      <div class="stat">
+        <span class="label">Best</span>
+        <span id="best" class="value dim">—</span>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="warnTint" class="warn-tint"></div>
+    <div id="crosshair" class="crosshair"><span></span><span></span></div>
+    <div id="belt" class="belt"></div>
+    <div class="hint">Esc frees the cursor · R begins a new reach</div>
+  </div>
+
+  <section id="screen-title" class="screen title-screen">
+    <div class="scrim"></div>
+    <div class="title-inner">
+      <p class="kicker">A voxel ascent · one bent rule</p>
+      <h1>Emberreach</h1>
+      <p class="tagline">Nothing you build holds without fire.</p>
+      <p class="blurb">
+        The Gloam is rising out of the void. Climb this drifting reach and light its three signal
+        spires — one in the near court, one crowning the north-east spire, one waiting on the islet
+        across the south-western void. A block you place only lives while warmth from a hearthstone reaches it
+        through what you built, so every bridge is a chain of fire.
+      </p>
+      <div class="rules">
+        <div class="rule">
+          <span class="rule-mark">◈</span>
+          <div><b>Build warm</b><span>Placed blocks cool and shatter unless a face-to-face chain of your own blocks reaches a hearth within twelve paces.</span></div>
+        </div>
+        <div class="rule">
+          <span class="rule-mark">◈</span>
+          <div><b>Mine cinder</b><span>Glowing veins in the basalt split into hearthstones. Hearths never cool, and they drive the Gloam back.</span></div>
+        </div>
+        <div class="rule">
+          <span class="rule-mark">◈</span>
+          <div><b>Light the signals</b><span>Set a hearth against each iron signal. Three lit and the reach burns free; lose footing or fall under the Gloam and the climb ends.</span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <span><b>WASD</b> walk</span><span><b>Space</b> jump</span><span><b>Shift</b> run</span>
+        <span><b>Left click</b> mine</span><span><b>Right click</b> place</span><span><b>1–4 / wheel</b> block</span>
+        <span><b>Esc</b> pause</span>
+      </div>
+      <button id="startButton" class="start" type="button">Begin the climb</button>
+      <p id="titleBest" class="best-line">No climb recorded yet.</p>
+    </div>
+  </section>
+
+  <section id="screen-pause" class="screen card-screen is-hidden">
+    <div class="scrim"></div>
+    <div class="card">
+      <p class="kicker">The Gloam waits</p>
+      <h2>Paused</h2>
+      <p class="card-line">Warmth still reaches what you built. The tide does not care.</p>
+      <button id="resumeButton" class="start" type="button">Back to the reach</button>
+      <p class="tiny">Click or Esc to return · R for a new reach</p>
+    </div>
+  </section>
+
+  <section id="screen-won" class="screen card-screen is-hidden">
+    <div class="scrim"></div>
+    <div class="card">
+      <p class="kicker" id="wonKicker">Three fires, one reach</p>
+      <h2 id="wonTitle">The reach is lit</h2>
+      <p class="card-line" id="wonLine"></p>
+      <p class="card-stats" id="wonStats"></p>
+      <button id="wonRestart" class="start" type="button">Light another reach</button>
+      <p class="tiny">R or Enter starts over</p>
+    </div>
+  </section>
+
+  <section id="screen-lost" class="screen card-screen is-hidden">
+    <div class="scrim"></div>
+    <div class="card">
+      <p class="kicker">The climb ends</p>
+      <h2 id="lostTitle">The Gloam took you</h2>
+      <p class="card-line" id="lostLine"></p>
+      <p class="card-stats" id="lostStats"></p>
+      <button id="lostRestart" class="start" type="button">Begin again</button>
+      <p class="tiny">R or Enter starts a new reach</p>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
